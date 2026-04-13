@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CourseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="brand-block">
+            <p class="eyebrow">CourseHub</p>
+            <h1>Create Student Account</h1>
+            <p>Register with email and password, then login to browse and enroll in available courses.</p>
+        </div>
+
+        <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+
+        <form th:action="@{/register}" th:object="${registrationRequest}" method="post" class="form-card">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" placeholder="student@example.com" required>
+            <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+            <label>Password</label>
+            <input type="password" th:field="*{password}" placeholder="Minimum 6 characters" required>
+            <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+            <button type="submit" class="primary-btn">Register</button>
+        </form>
+
+        <p class="foot-note">Already registered? <a th:href="@{/login}">Login here</a></p>
+    </div>
+</section>
+</body>
+</html>

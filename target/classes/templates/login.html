@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CourseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="brand-block">
+            <p class="eyebrow">CourseHub</p>
+            <h1>Student Login</h1>
+            <p>Login with your registered email and password to search and enroll in courses.</p>
+        </div>
+
+        <div th:if="${param.error}" class="alert error">Invalid email or password.</div>
+        <div th:if="${param.logout}" class="alert success">You have been logged out.</div>
+
+        <form th:action="@{/login}" method="post" class="form-card">
+            <label>Email</label>
+            <input type="email" name="username" placeholder="student@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit" class="primary-btn">Login</button>
+        </form>
+
+        <p class="foot-note">New student? <a th:href="@{/register}">Create an account</a></p>
+    </div>
+</section>
+</body>
+</html>

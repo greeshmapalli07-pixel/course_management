@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | CourseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">CourseHub</p>
+        <h1>Welcome, <span th:text="${userEmail}"></span></h1>
+    </div>
+    <nav class="nav-actions">
+        <a th:href="@{/dashboard}" class="ghost-btn">Dashboard</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="ghost-btn">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="page-shell">
+    <section class="hero-panel">
+        <div>
+            <p class="eyebrow">Course Search</p>
+            <h2>Find the right course for your learning path</h2>
+            <p>Search by course title or category and enroll with one click.</p>
+        </div>
+        <form th:action="@{/}" method="get" class="search-form">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search Java, backend, database...">
+            <button type="submit" class="primary-btn">Search</button>
+        </form>
+    </section>
+
+    <section class="card-grid">
+        <article class="course-card" th:each="course : ${courses}">
+            <div class="course-meta">
+                <span class="pill" th:text="${course.category}"></span>
+                <h3 th:text="${course.title}"></h3>
+                <p th:text="${course.description}"></p>
+            </div>
+
+            <form th:if="${!enrollmentMap[course.id]}" th:action="@{/enroll}" method="post">
+                <input type="hidden" name="courseId" th:value="${course.id}">
+                <button type="submit" class="primary-btn">Enroll</button>
+            </form>
+            <span th:if="${enrollmentMap[course.id]}" class="enrolled-badge">Already Enrolled</span>
+        </article>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | CourseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Admin Panel</p>
+        <h1>Manage Courses</h1>
+    </div>
+    <nav class="nav-actions">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="ghost-btn">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="page-shell admin-layout">
+    <section class="admin-form-panel">
+        <div class="hero-panel compact">
+            <div>
+                <p class="eyebrow" th:text="${editingCourseId != null ? 'Edit Course' : 'Add Course'}"></p>
+                <h2 th:text="${editingCourseId != null ? 'Update an existing course' : 'Create a new course offering'}"></h2>
+                <p>Admins can create, update, and delete courses whenever needed.</p>
+            </div>
+        </div>
+
+        <div th:if="${param.added}" class="alert success">Course added successfully.</div>
+        <div th:if="${param.updated}" class="alert success">Course updated successfully.</div>
+        <div th:if="${param.deleted}" class="alert success">Course deleted successfully.</div>
+
+        <form th:action="${editingCourseId != null} ? @{/admin/courses/{id}/update(id=${editingCourseId})} : @{/admin/courses}"
+              th:object="${courseRequest}"
+              method="post"
+              class="form-card">
+            <label>Course Title</label>
+            <input type="text" th:field="*{title}" placeholder="Spring Boot Masterclass">
+            <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+            <label>Category</label>
+            <input type="text" th:field="*{category}" placeholder="Backend">
+            <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></p>
+
+            <label>Description</label>
+            <textarea th:field="*{description}" rows="5" placeholder="Short course description"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+            <button type="submit" class="primary-btn" th:text="${editingCourseId != null ? 'Update Course' : 'Add Course'}"></button>
+            <a th:if="${editingCourseId != null}" th:href="@{/admin/courses}" class="ghost-btn inline-link muted-link">Cancel Edit</a>
+        </form>
+    </section>
+
+    <section class="admin-list-panel">
+        <div class="section-heading">
+            <h2>Available Courses</h2>
+        </div>
+
+        <div class="table-shell">
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="course : ${courses}">
+                    <td th:text="${course.title}"></td>
+                    <td th:text="${course.category}"></td>
+                    <td th:text="${course.description}"></td>
+                    <td>
+                        <div class="action-row">
+                            <a th:href="@{'/admin/courses/' + ${course.id} + '/edit'}" class="ghost-btn table-btn">Edit</a>
+                            <form th:action="@{'/admin/courses/' + ${course.id} + '/delete'}" method="post">
+                                <button type="submit" class="danger-btn table-btn">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

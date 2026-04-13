@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CourseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Student Dashboard</p>
+        <h1 th:text="${userEmail}"></h1>
+    </div>
+    <nav class="nav-actions">
+        <a th:href="@{/}" class="ghost-btn">Browse Courses</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="ghost-btn">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="page-shell">
+    <div th:if="${param.enrolled}" class="alert success">Course enrolled successfully.</div>
+    <div th:if="${param.completed}" class="alert success">Course marked as completed.</div>
+
+    <section class="hero-panel compact">
+        <div>
+            <p class="eyebrow">My Courses</p>
+            <h2>Your enrolled courses</h2>
+            <p>Track all the courses you joined from one dashboard.</p>
+        </div>
+    </section>
+
+    <section class="card-grid">
+        <article class="course-card" th:each="enrollment : ${enrollments}">
+            <div class="course-meta">
+                <span class="pill" th:text="${enrollment.course.category}"></span>
+                <span th:if="${enrollment.completed}" class="completed-badge">Completed</span>
+                <span th:if="${!enrollment.completed}" class="in-progress-badge">In Progress</span>
+                <h3 th:text="${enrollment.course.title}"></h3>
+                <p th:text="${enrollment.course.description}"></p>
+            </div>
+            <form th:if="${!enrollment.completed}"
+                  th:action="@{'/dashboard/enrollments/' + ${enrollment.id} + '/complete'}"
+                  method="post">
+                <button type="submit" class="primary-btn">Mark as Completed</button>
+            </form>
+        </article>
+
+        <article class="empty-state" th:if="${#lists.isEmpty(enrollments)}">
+            <h3>No courses enrolled yet</h3>
+            <p>Go back to the home page and enroll in a course to see it here.</p>
+            <a th:href="@{/}" class="primary-btn inline-link">Search Courses</a>
+        </article>
+    </section>
+</main>
+</body>
+</html>
