@@ -28,7 +28,6 @@ public class CourseService {
         return courseRepository.findAll();
     }
 
-    @SuppressWarnings("null")
     public Course findById(Long id) {
         return courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
     }
@@ -51,7 +50,6 @@ public class CourseService {
         course.setDescription(request.getDescription());
     }
 
-    @SuppressWarnings("null")
     public void deleteCourse(Long id) {
         enrollmentService.deleteByCourseId(id);
         courseRepository.deleteById(id);

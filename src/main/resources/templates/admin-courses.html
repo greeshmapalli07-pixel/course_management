@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | CourseHub</title>
+    <title>Admin | Course Management System</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -33,7 +33,8 @@
         <div th:if="${param.updated}" class="alert success">Course updated successfully.</div>
         <div th:if="${param.deleted}" class="alert success">Course deleted successfully.</div>
 
-        <form th:action="${editingCourseId != null} ? @{/admin/courses/{id}/update(id=${editingCourseId})} : @{/admin/courses}"
+        <form th:if="${editingCourseId == null}"
+              th:action="@{/admin/courses}"
               th:object="${courseRequest}"
               method="post"
               class="form-card">
@@ -49,8 +50,28 @@
             <textarea th:field="*{description}" rows="5" placeholder="Short course description"></textarea>
             <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
 
-            <button type="submit" class="primary-btn" th:text="${editingCourseId != null ? 'Update Course' : 'Add Course'}"></button>
-            <a th:if="${editingCourseId != null}" th:href="@{/admin/courses}" class="ghost-btn inline-link muted-link">Cancel Edit</a>
+            <button type="submit" class="primary-btn">Add Course</button>
+        </form>
+
+        <form th:if="${editingCourseId != null}"
+              th:action="@{/admin/courses/{id}/update(id=${editingCourseId})}"
+              th:object="${courseRequest}"
+              method="post"
+              class="form-card">
+            <label>Course Title</label>
+            <input type="text" th:field="*{title}" placeholder="Spring Boot Masterclass">
+            <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+            <label>Category</label>
+            <input type="text" th:field="*{category}" placeholder="Backend">
+            <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></p>
+
+            <label>Description</label>
+            <textarea th:field="*{description}" rows="5" placeholder="Short course description"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+            <button type="submit" class="primary-btn">Update Course</button>
+            <a th:href="@{/admin/courses}" class="ghost-btn inline-link muted-link">Cancel Edit</a>
         </form>
     </section>
 

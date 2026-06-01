@@ -3,33 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | CourseHub</title>
+    <title>Login | Course Management System</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .role-toggle {
+            display: flex;
+            background: #eef2f6;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 24px;
+            gap: 4px;
+        }
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #64748b;
+            transition: all 0.2s ease;
+        }
+        .role-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .role-btn:not(.active):hover {
+            color: #475569;
+        }
+    </style>
 </head>
 <body class="auth-page">
 <section class="auth-shell">
     <div class="auth-card">
+        
+        <div class="role-toggle">
+            <button type="button" class="role-btn active" onclick="setRole('student')" id="btn-student">Student</button>
+            <button type="button" class="role-btn" onclick="setRole('admin')" id="btn-admin">Administrator</button>
+        </div>
+
         <div class="brand-block">
-            <p class="eyebrow">CourseHub</p>
-            <h1>Student Login</h1>
-            <p>Login with your registered email and password to search and enroll in courses.</p>
+            <p class="eyebrow">Course Management System</p>
+            <h1 id="login-title">Student Login</h1>
+            <p id="login-desc">Login with your registered email and password to search and enroll in courses.</p>
         </div>
 
         <div th:if="${param.error}" class="alert error">Invalid email or password.</div>
         <div th:if="${param.logout}" class="alert success">You have been logged out.</div>
 
         <form th:action="@{/login}" method="post" class="form-card">
-            <label>Email</label>
-            <input type="email" name="username" placeholder="student@example.com" required>
+            <label>Email Address</label>
+            <input type="email" name="username" id="email-input" placeholder="student@example.com" required>
 
             <label>Password</label>
             <input type="password" name="password" placeholder="Enter password" required>
 
-            <button type="submit" class="primary-btn">Login</button>
+            <button type="submit" class="primary-btn" id="login-submit-btn">Login as Student</button>
         </form>
 
-        <p class="foot-note">New student? <a th:href="@{/register}">Create an account</a></p>
+        <p class="foot-note" id="register-link">New student? <a th:href="@{/register}">Create an account</a></p>
     </div>
 </section>
+
+<script>
+    function setRole(role) {
+        const isStudent = role === 'student';
+        
+        // Update Buttons
+        document.getElementById('btn-student').classList.toggle('active', isStudent);
+        document.getElementById('btn-admin').classList.toggle('active', !isStudent);
+        
+        // Update Content
+        document.getElementById('login-title').textContent = isStudent ? 'Student Login' : 'Admin Login';
+        document.getElementById('login-desc').textContent = isStudent 
+            ? 'Login with your registered email and password to search and enroll in courses.' 
+            : 'Access the administrative dashboard to manage courses, users, and enrollments.';
+        
+        // Update Form
+        document.getElementById('email-input').placeholder = isStudent ? 'student@example.com' : 'admin@cms.com';
+        document.getElementById('login-submit-btn').textContent = isStudent ? 'Login as Student' : 'Login as Admin';
+        
+        // Hide registration for Admins (admins are pre-seeded, students register)
+        document.getElementById('register-link').style.display = isStudent ? 'block' : 'none';
+        
+        // Minor visual feedback focus
+        document.getElementById('email-input').focus();
+    }
+</script>
 </body>
 </html>

@@ -12,9 +12,10 @@ com\course\registration\controller\AuthController.class
 com\course\registration\model\User.class
 com\course\registration\controller\AdminController.class
 com\course\registration\model\Course.class
+com\course\registration\dto\ProfileUpdateRequest.class
 com\course\registration\config\SecurityConfig.class
+com\course\registration\CourseManagementSystemApplication.class
 com\course\registration\dto\CourseRequest.class
-com\course\registration\CourseRegistrationApplication.class
 com\course\registration\model\Enrollment.class
 com\course\registration\controller\HomeController.class
 com\course\registration\security\CustomUserDetailsService.class

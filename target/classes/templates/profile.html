@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Course Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Student Profile</p>
+        <h1 th:text="${student.fullName}"></h1>
+    </div>
+    <nav class="nav-actions">
+        <a th:href="@{/}" class="ghost-btn">Browse Courses</a>
+        <a th:href="@{/dashboard}" class="ghost-btn">Dashboard</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="ghost-btn">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="page-shell profile-layout">
+    <section class="profile-summary">
+        <p class="eyebrow">Student Information</p>
+        <h2>Your account details</h2>
+        <div class="profile-info-grid">
+            <article class="profile-info-card">
+                <span>Name</span>
+                <strong th:text="${student.fullName}"></strong>
+            </article>
+            <article class="profile-info-card">
+                <span>Email</span>
+                <strong th:text="${student.email}"></strong>
+            </article>
+            <article class="profile-info-card">
+                <span>Phone</span>
+                <strong th:text="${student.phoneNumber}"></strong>
+            </article>
+            <article class="profile-info-card">
+                <span>Department</span>
+                <strong th:text="${student.department}"></strong>
+            </article>
+        </div>
+    </section>
+
+    <section class="admin-form-panel">
+        <div th:if="${param.updated}" class="alert success">Profile updated successfully.</div>
+
+        <form th:action="@{/profile}" th:object="${profileUpdateRequest}" method="post" class="form-card">
+            <label>Full Name</label>
+            <input type="text" th:field="*{fullName}" placeholder="Enter full name" required>
+            <p class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+
+            <label>Email</label>
+            <input type="email" th:field="*{email}" placeholder="student@example.com" readonly>
+            <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+            <label>Phone Number</label>
+            <input type="text" th:field="*{phoneNumber}" placeholder="9876543210" required>
+            <p class="field-error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></p>
+
+            <label>Department</label>
+            <input type="text" th:field="*{department}" placeholder="Computer Science" required>
+            <p class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
+
+            <button type="submit" class="primary-btn">Update Profile</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

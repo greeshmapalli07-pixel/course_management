@@ -26,11 +26,13 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     @Override
-    @SuppressWarnings("null")
     public void run(String... args) {
-        if (!userRepository.findByEmail("admin@coursehub.com").isPresent()) {
+        if (userRepository.findByEmail("admin@cms.com").isEmpty()) {
             User admin = new User();
-            admin.setEmail("admin@coursehub.com");
+            admin.setEmail("admin@cms.com");
+            admin.setFullName("System Administrator");
+            admin.setPhoneNumber("9999999999");
+            admin.setDepartment("Administration");
             admin.setPassword(passwordEncoder.encode("Admin@123"));
             admin.setRole(Role.ADMIN);
             userRepository.save(admin);

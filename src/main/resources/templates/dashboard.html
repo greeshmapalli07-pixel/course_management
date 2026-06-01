@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | CourseHub</title>
+    <title>Dashboard | Course Management System</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="topbar">
     <div>
         <p class="eyebrow">Student Dashboard</p>
-        <h1 th:text="${userEmail}"></h1>
+        <h1 th:text="${student.fullName}"></h1>
     </div>
     <nav class="nav-actions">
         <a th:href="@{/}" class="ghost-btn">Browse Courses</a>
+        <a th:href="@{/profile}" class="ghost-btn">Profile</a>
         <form th:action="@{/logout}" method="post">
             <button type="submit" class="ghost-btn">Logout</button>
         </form>
@@ -23,12 +24,29 @@
 <main class="page-shell">
     <div th:if="${param.enrolled}" class="alert success">Course enrolled successfully.</div>
     <div th:if="${param.completed}" class="alert success">Course marked as completed.</div>
+    <div th:if="${param.removed}" class="alert success">Course removed from your dashboard.</div>
 
     <section class="hero-panel compact">
-        <div>
-            <p class="eyebrow">My Courses</p>
-            <h2>Your enrolled courses</h2>
-            <p>Track all the courses you joined from one dashboard.</p>
+        <div class="hero-grid">
+            <div>
+                <p class="eyebrow">My Courses</p>
+                <h2>Your enrolled courses</h2>
+                <p>Track all the courses you joined, mark them complete, or stop a course any time.</p>
+            </div>
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>Total Courses</span>
+                    <strong th:text="${totalEnrollments}"></strong>
+                </article>
+                <article class="stat-card">
+                    <span>Completed</span>
+                    <strong th:text="${completedCourses}"></strong>
+                </article>
+                <article class="stat-card">
+                    <span>Department</span>
+                    <strong th:text="${student.department}"></strong>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -41,11 +59,17 @@
                 <h3 th:text="${enrollment.course.title}"></h3>
                 <p th:text="${enrollment.course.description}"></p>
             </div>
-            <form th:if="${!enrollment.completed}"
-                  th:action="@{'/dashboard/enrollments/' + ${enrollment.id} + '/complete'}"
-                  method="post">
-                <button type="submit" class="primary-btn">Mark as Completed</button>
-            </form>
+            <div class="action-stack">
+                <form th:if="${!enrollment.completed}"
+                      th:action="@{'/dashboard/enrollments/' + ${enrollment.id} + '/complete'}"
+                      method="post">
+                    <button type="submit" class="primary-btn full-btn">Mark as Completed</button>
+                </form>
+                <form th:action="@{'/dashboard/enrollments/' + ${enrollment.id} + '/remove'}"
+                      method="post">
+                    <button type="submit" class="danger-btn full-btn">Stop Course</button>
+                </form>
+            </div>
         </article>
 
         <article class="empty-state" th:if="${#lists.isEmpty(enrollments)}">

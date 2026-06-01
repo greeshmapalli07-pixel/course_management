@@ -1,6 +1,6 @@
-# Course Registration Project
+# Course Management System
 
-This is a Java full stack course registration project built with:
+This is a Java full stack course management system built with:
 
 - Spring Boot
 - Spring Security
@@ -19,7 +19,7 @@ This is a Java full stack course registration project built with:
 
 ## Default Admin Login
 
-- Email: `admin@coursehub.com`
+- Email: `admin@cms.com`
 - Password: `Admin@123`
 
 ## Project Structure
@@ -32,7 +32,7 @@ This is a Java full stack course registration project built with:
 
 ## How To Run
 
-1. Install Java 8 or later.
+1. Install Java 21 or later.
 2. Make sure MySQL is running locally with:
 
 - Username: `root`
@@ -55,4 +55,4 @@ mvn spring-boot:run
 - Students are created through the registration form.
 - Admin users are seeded automatically at application startup.
 - Sample courses are also seeded automatically.
-- The app connects to MySQL database `course_registration`.
+- The app connects to MySQL database `course_management_system`.

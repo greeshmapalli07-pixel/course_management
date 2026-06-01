@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | CourseHub</title>
+    <title>Home | Course Management System</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="topbar">
     <div>
-        <p class="eyebrow">CourseHub</p>
+        <p class="eyebrow">Course Management System</p>
         <h1>Welcome, <span th:text="${userEmail}"></span></h1>
     </div>
     <nav class="nav-actions">
         <a th:href="@{/dashboard}" class="ghost-btn">Dashboard</a>
+        <a th:href="@{/profile}" class="ghost-btn">Profile</a>
         <form th:action="@{/logout}" method="post">
             <button type="submit" class="ghost-btn">Logout</button>
         </form>
@@ -45,7 +46,7 @@
                 <input type="hidden" name="courseId" th:value="${course.id}">
                 <button type="submit" class="primary-btn">Enroll</button>
             </form>
-            <span th:if="${enrollmentMap[course.id]}" class="enrolled-badge">Already Enrolled</span>
+            <a th:if="${enrollmentMap[course.id]}" th:href="@{/dashboard}" class="enrolled-badge">Already Enrolled</a>
         </article>
     </section>
 </main>

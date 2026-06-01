@@ -35,6 +35,14 @@ public class EnrollmentService {
         return enrollmentRepository.findByUser(user);
     }
 
+    public long countByUser(Long userId) {
+        return enrollmentRepository.countByUserId(userId);
+    }
+
+    public long countCompletedByUser(Long userId) {
+        return enrollmentRepository.countByUserIdAndCompletedTrue(userId);
+    }
+
     public void deleteByCourseId(Long courseId) {
         enrollmentRepository.deleteByCourseId(courseId);
     }
@@ -44,5 +52,9 @@ public class EnrollmentService {
                 .orElseThrow(() -> new RuntimeException("Enrollment not found"));
         enrollment.setCompleted(true);
         enrollmentRepository.save(enrollment);
+    }
+
+    public void removeEnrollment(Long enrollmentId, Long userId) {
+        enrollmentRepository.deleteByIdAndUserId(enrollmentId, userId);
     }
 }

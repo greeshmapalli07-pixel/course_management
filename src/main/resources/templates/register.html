@@ -3,34 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | CourseHub</title>
+    <title>Register | Course Management System</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .role-toggle {
+            display: flex;
+            background: #eef2f6;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 24px;
+            gap: 4px;
+        }
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #64748b;
+            transition: all 0.2s ease;
+        }
+        .role-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .role-btn:not(.active):hover {
+            color: #475569;
+        }
+    </style>
 </head>
 <body class="auth-page">
 <section class="auth-shell">
     <div class="auth-card">
+        
+        <div class="role-toggle">
+            <button type="button" class="role-btn active" onclick="setRole('student')" id="btn-student">Student</button>
+            <button type="button" class="role-btn" onclick="setRole('admin')" id="btn-admin">Administrator</button>
+        </div>
+
         <div class="brand-block">
-            <p class="eyebrow">CourseHub</p>
-            <h1>Create Student Account</h1>
-            <p>Register with email and password, then login to browse and enroll in available courses.</p>
+            <p class="eyebrow">Course Management System</p>
+            <h1 id="register-title">Create Student Account</h1>
+            <p id="register-desc">Register with email and password, then login to browse and enroll in available courses.</p>
         </div>
 
         <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
 
         <form th:action="@{/register}" th:object="${registrationRequest}" method="post" class="form-card">
+            <label>Full Name</label>
+            <input type="text" th:field="*{fullName}" placeholder="Enter full name" required>
+            <p class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+
             <label>Email</label>
-            <input type="email" th:field="*{email}" placeholder="student@example.com" required>
+            <input type="email" th:field="*{email}" id="email-input" placeholder="student@example.com" required>
             <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+            <label>Phone Number</label>
+            <input type="text" th:field="*{phoneNumber}" placeholder="9876543210" required>
+            <p class="field-error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></p>
+
+            <label>Department</label>
+            <input type="text" th:field="*{department}" placeholder="Computer Science" required>
+            <p class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
 
             <label>Password</label>
             <input type="password" th:field="*{password}" placeholder="Minimum 6 characters" required>
             <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
 
-            <button type="submit" class="primary-btn">Register</button>
+            <div id="secret-key-group" style="display: none;">
+                <label>Admin Secret Key</label>
+                <input type="password" th:field="*{secretKey}" id="secret-key-input" placeholder="Required for Admin Role">
+                <p class="field-error" th:if="${#fields.hasErrors('secretKey')}" th:errors="*{secretKey}"></p>
+            </div>
+
+            <button type="submit" class="primary-btn" id="register-submit-btn">Register as Student</button>
         </form>
 
         <p class="foot-note">Already registered? <a th:href="@{/login}">Login here</a></p>
     </div>
 </section>
+
+<script>
+    function setRole(role) {
+        const isStudent = role === 'student';
+        
+        // Update Buttons
+        document.getElementById('btn-student').classList.toggle('active', isStudent);
+        document.getElementById('btn-admin').classList.toggle('active', !isStudent);
+        
+        // Update Content
+        document.getElementById('register-title').textContent = isStudent ? 'Create Student Account' : 'Create Admin Account';
+        document.getElementById('register-desc').textContent = isStudent 
+            ? 'Register with email and password, then login to browse and enroll in available courses.' 
+            : 'Register as an administrator to manage the course catalog and oversee student enrollments.';
+        
+        // Update Form Elements
+        document.getElementById('email-input').placeholder = isStudent ? 'student@example.com' : 'admin@cms.com';
+        document.getElementById('secret-key-group').style.display = isStudent ? 'none' : 'block';
+        document.getElementById('register-submit-btn').textContent = isStudent ? 'Register as Student' : 'Register as Admin';
+        
+        // Clear secret key input if switching back to student so it doesn't accidentally submit
+        if (isStudent) {
+            document.getElementById('secret-key-input').value = '';
+        }
+
+        // Minor visual feedback focus
+        document.getElementById('email-input').focus();
+    }
+
+    // Auto-open admin tab if there are validation errors on the secret key
+    document.addEventListener('DOMContentLoaded', function() {
+        const secretKeyError = document.querySelector('#secret-key-group .field-error');
+        if (secretKeyError) {
+            setRole('admin');
+        }
+    });
+</script>
 </body>
 </html>

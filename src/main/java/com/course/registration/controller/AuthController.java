@@ -2,7 +2,6 @@ package com.course.registration.controller;
 
 import com.course.registration.dto.RegistrationRequest;
 import com.course.registration.service.UserService;
-import javax.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.stereotype.Controller;
@@ -11,6 +10,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import jakarta.validation.Valid;
 
 @Controller
 public class AuthController {
@@ -23,7 +23,9 @@ public class AuthController {
 
     @GetMapping("/register")
     public String showRegisterPage(Model model) {
-        model.addAttribute("registrationRequest", new RegistrationRequest());
+        if (!model.containsAttribute("registrationRequest")) {
+            model.addAttribute("registrationRequest", new RegistrationRequest());
+        }
         return "register";
     }
 
@@ -35,11 +37,16 @@ public class AuthController {
             bindingResult.rejectValue("email", "duplicate", "Email already registered.");
         }
 
+        String secret = request.getSecretKey();
+        if (secret != null && !secret.isEmpty() && !"COURSE_REGISTRATION_ADMIN".equals(secret)) {
+            bindingResult.rejectValue("secretKey", "invalid", "Invalid Admin Secret Key.");
+        }
+
         if (bindingResult.hasErrors()) {
             return "register";
         }
 
-        userService.registerStudent(request);
+        userService.registerUser(request);
         model.addAttribute("successMessage", "Registration successful. Please login.");
         model.addAttribute("registrationRequest", new RegistrationRequest());
         return "register";

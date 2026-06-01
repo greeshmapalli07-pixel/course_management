@@ -172,6 +172,11 @@ textarea:focus {
     display: block;
 }
 
+.hero-grid {
+    display: grid;
+    gap: 20px;
+}
+
 .search-form {
     display: flex;
     gap: 12px;
@@ -257,6 +262,56 @@ td {
     color: #027a48;
 }
 
+.stats-grid,
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+}
+
+.stat-card,
+.profile-info-card,
+.profile-summary {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+}
+
+.stat-card span,
+.profile-info-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.stat-card strong,
+.profile-info-card strong {
+    font-size: 22px;
+}
+
+.action-stack {
+    display: grid;
+    gap: 10px;
+}
+
+.full-btn {
+    width: 100%;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+    padding-bottom: 32px;
+}
+
+.profile-summary h2 {
+    margin-top: 0;
+}
+
 .alert.error,
 .field-error {
     color: var(--warn);
@@ -319,7 +374,8 @@ th {
 @media (max-width: 900px) {
     .topbar,
     .hero-panel,
-    .admin-layout {
+    .admin-layout,
+    .profile-layout {
         grid-template-columns: 1fr;
         display: grid;
     }
